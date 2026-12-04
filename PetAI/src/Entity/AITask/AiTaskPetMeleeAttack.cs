@@ -100,7 +100,7 @@ namespace PetAI
             }
             else
             {
-                targetEntity = entity.World.GetNearestEntity(pos, attackRange * fearReductionFactor, attackRange * fearReductionFactor, (e) =>
+                targetEntity = entity.World.GetNearestEntity(pos, searchRange * fearReductionFactor, searchRange * fearReductionFactor, (e) =>
                 {
                     return IsTargetableEntity(e, 15) && hasDirectContact(e, minDist, minVerDist);
                 });
