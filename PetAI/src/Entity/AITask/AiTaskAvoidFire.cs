@@ -34,10 +34,10 @@ namespace PetAI
             var blockAccessor = entity.World.BlockAccessor;
             var nearbyFires = offsets.Select(offset => blockAccessor.GetChunk(entityPos.X / GlobalConstants.ChunkSize + offset[0], entityPos.Y / GlobalConstants.ChunkSize, entityPos.Z / GlobalConstants.ChunkSize + offset[1]))
                 .SelectMany(chunk => chunk?.BlockEntities ?? [])
-                .Where(entry => entry.Value != null && entry.Key != null)
+                .Where(entry => entry.Value?.Pos != null)
                 .Where(entry => entry.Value.Block.HasBehavior<BlockBehaviorHeatSource>())
-                .Where(entry => entry.Key.DistanceSqToNearerEdge(entityPos.X, entityPos.Y, entityPos.Z) < minDistance * minDistance)
-                .Select(entry => entry.Key)
+                .Where(entry => entry.Value.Pos.DistanceSqToNearerEdge(entityPos.X, entityPos.Y, entityPos.Z) < minDistance * minDistance)
+                .Select(entry => entry.Value.Pos)
                 .ToList();
 
             var nearestFire = nearbyFires.MinBy(firePos => firePos.DistanceSqToNearerEdge(entityPos.X, entityPos.Y, entityPos.Z));

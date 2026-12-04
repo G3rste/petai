@@ -31,15 +31,10 @@ namespace PetAI
                 return null;
             }
             
-            using (MemoryStream ms = new(entityTree.GetBytes("pet")))
-            {
-                using (BinaryReader reader = new(ms, Encoding.UTF8))
-                {
-                    Entity capturedEntity = world.ClassRegistry.CreateEntity(entityTree.GetString("class"));
-                    capturedEntity.FromBytes(reader, false);
-                    return capturedEntity;
-                }
-            }
+            var reader = new BinarySpanReader(entityTree.GetBytes("pet"));
+            Entity capturedEntity = world.ClassRegistry.CreateEntity(entityTree.GetString("class"));
+            capturedEntity.FromBytes(ref reader, false);
+            return capturedEntity;
         }
     }
 }

@@ -17,6 +17,8 @@ namespace PetAI
             }
             allowTeleport &= PetConfig.Current.AllowTeleport;
             moveSpeed *= PetConfig.Current.Difficulty.petSpeedMultiplier;
+            // Since 1.23 the base task moves at optionalMoveSpeed whenever the json sets a movespeed
+            optionalMoveSpeed *= PetConfig.Current.Difficulty.petSpeedMultiplier;
             animMeta.AnimationSpeed *= PetConfig.Current.Difficulty.petSpeedMultiplier;
         }
 
